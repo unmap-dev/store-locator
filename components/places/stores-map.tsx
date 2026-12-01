@@ -8,6 +8,7 @@ import { Map } from "@/components/ui/map";
 import { MapControls } from "@/components/ui/map-controls";
 import { Marker } from "@/components/ui/marker-popup";
 import { RouteLine } from "@/components/ui/route-line";
+import { ferryStretches } from "@/components/ui/route-steps";
 import { API_KEY, GATEWAY } from "@/lib/kit/config";
 import { format, type Lang } from "@/lib/kit/i18n";
 import { useMap } from "@/lib/map-context";
@@ -101,7 +102,12 @@ export function StoresMap({ stores, nearest, selected, origin, route, reach, onS
             circlePaint={false}
           />
         ) : null}
-        {route ? <RouteLine coordinates={route.geometry.coordinates as [number, number][]} /> : null}
+        {route ? (
+          <RouteLine
+            coordinates={route.geometry.coordinates as [number, number][]}
+            dashed={ferryStretches(route.steps).map((stretch) => stretch.range)}
+          />
+        ) : null}
         <ClusterLayer id="places-stores" data={points as never} onClick={(e) => onSelect(String(e.feature.properties.id))} />
         {origin ? (
           <Marker
