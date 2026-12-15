@@ -34,4 +34,4 @@ the Unmap Places API returns names, locations and addresses of points of interes
 - A branch with no travel time means the Matrix API had no answer for that pair, not that no road
   reaches it; directions may still work.
 - Search is focused on Calgary, so it answers in Canada. Driving and walking times, directions
-  and reachable areas cover Canada; in ten US metros only driving does (see the README).
+  and reachable areas cover Canada; in ten US metros they do too, inside one metro (see the README).
